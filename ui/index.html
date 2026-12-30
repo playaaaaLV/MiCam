@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>MiCam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+<canvas id="video"></canvas>
+
+<div id="signin-bar"><span>Sign in to your Xiaomi account</span><button id="cancel">Cancel</button></div>
+
+<div id="notice">
+  <div id="spinner"></div>
+  <h1 id="title"></h1>
+  <p id="detail"></p>
+  <button id="action" class="primary"></button>
+</div>
+
+<div id="pad">
+  <button data-to="3" aria-label="Turn up" title="Up (arrow key)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button data-to="1" aria-label="Turn left" title="Left (arrow key)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button data-to="2" aria-label="Turn right" title="Right (arrow key)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button data-to="4" aria-label="Turn down" title="Down (arrow key)"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+
+<div id="bar">
+  <span id="dot"></span>
+  <select id="camera" aria-label="Camera"></select>
+  <span id="stats"></span>
+  <span class="grow"></span>
+  <select id="quality" aria-label="Quality"><option value="2">HD</option><option value="1">SD</option><option value="0">Auto</option></select>
+  <button id="mute" class="icon" title="Sound (M)" aria-label="Sound">
+    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M17 9.5l5 5m0-5l-5 5"/></svg>
+  </button>
+  <input id="volume" type="range" min="0" max="1" step="0.01" aria-label="Volume">
+  <button id="power" class="icon" title="Turn the camera off" aria-label="Turn the camera off">
+    <svg viewBox="0 0 24 24"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></svg>
+  </button>
+  <button id="pip" class="icon" title="Picture in picture (P)" aria-label="Picture in picture">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="6" height="4" rx="1" fill="currentColor"/></svg>
+  </button>
+  <button id="full" class="icon" title="Full screen (F)" aria-label="Full screen">
+    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+  </button>
+  <button id="signout" class="icon" title="Sign out" aria-label="Sign out">
+    <svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>
+  </button>
+</div>
+<div id="mini">
+  <button id="mini-mute" class="icon" title="Sound (M)" aria-label="Sound">
+    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M17 9.5l5 5m0-5l-5 5"/></svg>
+  </button>
+  <button id="mini-exit" class="icon" title="Back to the window (Esc)" aria-label="Back to the window">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 14l-5-5M10 13V9h4"/></svg>
+  </button>
+</div>
+<div id="edges"><i data-hit="12"></i><i data-hit="15"></i><i data-hit="10"></i><i data-hit="11"></i><i data-hit="13"></i><i data-hit="14"></i><i data-hit="16"></i><i data-hit="17"></i></div>
+<script src="app.js"></script>
+</body>
+</html>
